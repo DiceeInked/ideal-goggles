@@ -113,3 +113,17 @@ No microphone permissions, audio transmission, WebRTC, or real multiplayer shoul
 This archive captures the decisions recovered from the December 9 discussion and the detailed December 14 conversation. It is a project specification, not evidence that the application has been implemented or tested.
 
 Future discussions should update the relevant specification and this history when a decision changes.
+
+## Additional recovered details from the 2026-12-09 discussion
+
+The earlier concept discussion also included these initial ideas. They are recorded here because they explain how the concept evolved; they should not override the more detailed current decisions elsewhere in this folder.
+
+- The central public location was initially described as a large central dot, with users automatically connected to the public room and able to tap to join/leave.
+- An early connection description emphasized immediate mutual connection without a separate acceptance dialog.
+- An early audio interpretation described unconnected voices as 50% volume with volume fading based on distance, reaching zero when too far away.
+- The 16-unit distance was already part of that early discussion.
+- The movable-camera movement approach was called Option A in that discussion.
+- Smooth shrinking/fading transitions and a satisfying movement/centering animation were desired.
+- Haptic feedback was mentioned as desirable if feasible.
+
+The December 14 discussion supplied the more detailed current interaction model: a first tap draws a gray pending line, the other participant taps back to establish the mutual connection, and the line then becomes a two-color gradient. It also clarified the strict normal-world 16-unit rule: unconnected voices are 50% within the radius and inaudible outside it. Inside the Sun, the public-room default is equal-volume room audio, with the separate connected-pair mix behavior documented in the current audio specification.
