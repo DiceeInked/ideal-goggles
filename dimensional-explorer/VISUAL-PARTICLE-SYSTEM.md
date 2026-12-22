@@ -2,75 +2,47 @@
 
 ## Visual direction
 
-The connected dimension is rendered as a minimalist, high-quality 2D particle environment. The visual language should feel polished, atmospheric, and satisfying without relying on heavy conventional 3D scenes.
+The Realm is primarily a 2D environment with some sense of depth. Its particle field extends infinitely beyond the screen, creating the impression of a continuous world rather than a bounded play area.
 
-The world is built primarily from small dots with soft gradients, restrained glow, subtle depth cues, and smooth movement. Shaders may be used, including computationally substantial shaders where justified, but their visible result should remain minimal and clean.
+The ordinary environment uses:
+- A dark indigo background.
+- Dots in a slightly lighter, still-dark indigo so they remain visible.
+- Identical background particles.
 
-## Free-particle population
+Do not specify a gradient treatment yet. The exact gradient and glow approach remains undecided.
 
-The free-particle population follows a halving sequence as visible objects are introduced:
+## Biomes and atmosphere
 
-- 256 free particles when no objects are visible.
-- 128 when one object is visible.
-- 64 when two objects are visible.
-- 32, 16, 8, 4, 2, and finally 1 as additional objects enter the visible scene.
+Different areas of The Realm can have distinct biomes and atmospheres. Depending on the area, environmental effects may include fog, faint light, and other subtle effects.
 
-There must always be at least one free particle.
+Each biome may use its own palette and effects. When the player enters a biome, its color scheme replaces the ordinary indigo background and particle colors. The normal indigo palette should not remain as an additional fixed layer unless a later design decision explicitly calls for it.
 
-The free-particle count is the controlled count. It is not the total number of particles in the scene.
+## Background particle behavior
 
-## Object particle populations
+The background particle field does not wander or animate autonomously.
 
-Particles assigned to objects are not constrained by the free-particle count or by a fixed global total. Each object receives however many visible particles are needed to create its silhouette and appearance.
+- When the player is stationary, the field remains still.
+- When the player moves in the real world, the field responds collectively to that movement.
+- The intended impression is that the player is travelling through the field, rather than that individual particles are independently reacting or being controlled.
+- The exact movement mapping, physics, damping, and sensor processing remain open for design and technical testing.
+- Movement should be smooth and comfortable, especially for passenger use. Motion sickness reduction is a design goal, not a guarantee.
 
-The system may:
-- Duplicate particles to increase an object's visual density.
-- Shrink particles smoothly until they disappear when fewer are needed.
-- Split or merge particle representations through smooth transitions.
-- Adjust object particle count subtly and dynamically to improve silhouette accuracy and visual quality.
+All background particles are identical. Their ordinary color is consistent, and the active biome palette replaces that ordinary color scheme.
 
-The object particle count can therefore increase or decrease independently of the free-particle count.
+## Objects
 
-When an object leaves the visible screen, its object particles should smoothly return to the free-particle population/field, restoring the appropriate free count. The transition should not look like a sudden teleport or hard reset.
+Objects, beginning with asteroids in the planned second update, enter the visible area already formed. Each object arrives with its own complete set of dots needed to display its shape.
 
-## Allocation examples
+Objects do not assemble from the surrounding background particles. Do not implement a free-particle allocation system, particle halving rule, or object-formation transition unless the user explicitly changes this design.
 
-The free-particle count is based on the number of objects currently visible, not the total number of objects in the universe. The exact handling of more than eight visible objects and object-specific allocation priorities remains an implementation/design question.
-
-The object particles should be distributed according to each object's visual needs, not necessarily equally. Larger or more complex silhouettes may require more particles.
-
-## Particle appearance and overlap
-
-- Particles remain individually visible.
-- If two or more particles overlap, their individual presence should still be perceptible. Avoid rendering the whole object as one merged blob.
-- Use gradients and soft glow to make particles feel rich and dimensional.
-- Metaball-like effects may be used selectively as a secondary effect, but should not erase individual dot identity.
-- Motion should be fluid and satisfying, with smooth acceleration, damping, and transitions.
-- Avoid harsh popping, flickering, or arbitrary jitter.
-
-## Object formation
-
-When an object becomes visible/approaches the player's view:
-1. The free-particle population adjusts to the next halving step.
-2. A subset of particles begins moving toward target positions that describe the object's silhouette.
-3. Additional particles may be created or removed to achieve the required density.
-4. The shape becomes increasingly recognizable and settles into a clean silhouette.
-5. The object may have restrained internal gradients, subtle pulsing, rotation, or other signature effects.
-
-The silhouette should be the priority. Internal detail and glow must not compromise the object's recognizable outer shape.
-
-When the object leaves the visible screen, its particles dissolve back into the free field and the free count returns to the appropriate level.
-
-## Asteroids in the first game build
-
-Asteroids are the first object type planned for the prototype after the basic free-particle simulation. They should be distinguishable through silhouette, color, particle density, and subtle effects. The first prototype may begin with simple test shapes before introducing multiple asteroid varieties.
+Details such as asteroid varieties, object movement, internal effects, and interactions remain open until specified.
 
 ## Rendering priorities
 
-1. Smooth motion and stable frame pacing.
-2. Clear, accurate silhouettes.
-3. Individually readable overlapping dots.
-4. Attractive gradients and restrained glow.
-5. Efficient rendering on supported iPhones.
+1. Smooth, comfortable field movement.
+2. A clear and continuous sense of space beyond the screen.
+3. Consistent, visible background dots.
+4. Atmospheric biome palettes and restrained environmental effects.
+5. Efficient rendering and stable frame pacing on supported iPhones.
 
-Use a rendering architecture that can batch large numbers of particles rather than creating an unnecessarily expensive scene node for every dot. The exact implementation should be benchmarked on target devices.
+Use a rendering architecture that can efficiently draw many particles. Benchmark on target hardware rather than assuming a particular implementation will perform well.
