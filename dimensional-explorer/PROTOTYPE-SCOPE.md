@@ -2,58 +2,47 @@
 
 ## Purpose
 
-The first prototype should prove the central technical and visual idea without attempting to build the full game.
+The first prototype should prove the central visual and technical idea without attempting to build the full game.
 
-The first milestone is intentionally small: a native iPhone app with a responsive particle field, a free-particle counter, basic movement response, and eventually simple asteroid formations.
+The first milestone is intentionally small: a native iPhone app showing a continuous particle field that remains still when the player is stationary and responds collectively to real-world movement.
 
-## Milestone 1: particle field and counter
+## Update Alpha 1: motion-responsive particle field
 
 Required:
-- A dark, minimal background.
-- 256 small particles when no objects are visible.
-- Particles wander smoothly and independently.
-- Particle movement responds to simulated or live device motion once the motion layer is ready.
-- A visible counter reports the current free-particle count.
-- Smooth animation and stable performance.
-- Particle gradients and restrained glow.
-- Basic touch/debug controls may be included for testing.
+- A dark indigo background.
+- Identical, visible background dots in a slightly lighter dark indigo.
+- A particle field that extends beyond the screen and feels spatially continuous.
+- No autonomous particle wandering.
+- When stationary, the field remains still.
+- When the player moves, the field responds collectively to create the impression of travelling through it.
+- Smooth movement designed with passenger comfort in mind.
+- A rendering approach that can be tested and tuned on the target iPhone.
 
 Not required:
-- Asteroids.
-- Resources.
-- Planet customization.
-- Creatures.
-- Society simulation.
-- Multiple dimensions/universes.
-- Full narrative onboarding.
-- Camera scanning.
+- Particle counter.
+- Asteroids or other objects.
+- Particle-to-object assembly.
+- Biome implementation unless explicitly added to this update.
+- Resources, planet customization, creatures, or society.
+- Full narrative onboarding or camera scanning.
 
-## Milestone 2: motion input
+The exact live sensor integration and movement mapping must be technically verified. Do not fabricate sensor behavior or claim it is complete without testing.
 
-- Integrate supported iPhone motion sensors.
-- Add a debug mode to display raw/processed sensor values and the resulting virtual movement.
-- Smooth sensor noise and tune sensitivity.
-- Test walking and passenger travel separately.
-- Keep simulation input available so particle behavior can be tested without physically moving.
+## Update Alpha 2: pre-formed objects
 
-## Milestone 3: first object formations
+Build on the completed Alpha 1 field.
 
-- Add one simple asteroid silhouette.
-- Reduce free-particle count from 256 to 128 when one object is visible.
-- Dynamically create/retire object particles as required for silhouette quality.
-- Add a second object and verify the free count becomes 64.
-- Test objects entering and leaving the visible area.
-- Confirm particles return smoothly to free movement when objects leave.
+- Add objects, beginning with asteroids.
+- Objects enter the visible area already formed.
+- Each object has its own complete set of dots.
+- Objects do not assemble from the background particle field.
+- The background field continues to respond collectively to player movement.
 
-## Milestone 4: visual polish
-
-- Tune particle size, gradient, glow, overlap, and movement.
-- Add object-specific color and subtle animation.
-- Benchmark on the actual target iPhone.
-- Confirm that particle count and rendering strategy remain performant.
+Do not implement the previous free-particle halving/counting system. It has been replaced.
 
 ## Later milestones
 
+- Biome palettes and atmospheric effects.
 - Retro scientific-device onboarding and connection boot sequence.
 - Camera scan tutorial.
 - Calibration controls and haptics.
@@ -67,11 +56,10 @@ Not required:
 ## Definition of success for the first prototype
 
 The prototype succeeds when:
-1. The particle field looks attractive and feels smooth.
-2. The free-particle count follows the specified halving sequence as objects become visible.
-3. Object particle populations can grow or shrink independently.
-4. Object silhouettes form and dissolve smoothly.
-5. Real-world movement can influence virtual exploration in a controllable, testable way.
-6. The experience can be run and tested on the intended iPhone hardware.
+1. The particle field looks clear and polished.
+2. It remains still when the player is stationary.
+3. It responds collectively and smoothly to real-world movement.
+4. The motion is comfortable enough to continue testing, especially as a passenger.
+5. The experience runs reliably on the intended iPhone hardware.
 
 Build and verify one milestone at a time. Do not replace working features with a large untested rewrite.
