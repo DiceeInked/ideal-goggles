@@ -78,7 +78,6 @@ See `BOOT-SEQUENCE.md` for the sequence.
 
 ## Current particle-system rules
 
-- All background particles are identical.
 - The ordinary background palette is dark indigo with dots in a slightly lighter dark indigo.
 - In a biome, the ordinary indigo colors are replaced by that biome's color scheme.
 - Gradient treatment is deliberately unspecified for now. Do not lock in a gradient design or assume one.
