@@ -2,9 +2,13 @@
 
 ## Design goal
 
-The opening should feel like operating an unfamiliar, retro scientific instrument. The initial interface is monochrome, pixelated, and deliberately utilitarian. It should look like a physical device interface rather than a conventional modern game menu.
+The opening should feel like operating an unfamiliar, retro scientific instrument made by the fictional company Crazy Cat Creations. The initial interface is monochrome, pixelated, and deliberately utilitarian. It should look like a physical device interface rather than a conventional modern game menu.
 
 The tutorial teaches the player how to operate the instrument and establish the connection. The visual transformation is part of the story: the retro interface is the device's startup/connection layer, and the vivid particle world appears only after the connection succeeds.
+
+## Powered-off device presentation
+
+Before each startup tutorial or ritual, show the device powered off with a black screen. Present it as an object the player can rotate. The player can inspect the back, which includes fictional model numbers, technical specifications, and other manufacturer details, or tap the device to start it. Exact model numbers and specification text are not yet decided.
 
 ## First-time onboarding
 
@@ -73,7 +77,7 @@ The wheel interaction was described as the first of the physical-control calibra
 7. Reveal the player's newly configured personal planet/home environment in full color, with smooth, unpixelated particle rendering.
 8. The game is now connected and the main dimensional exploration experience begins.
 
-The transformation should feel like the player has crossed from the instrument's local diagnostic interface into a view of the other dimension. The world should appear to extend beyond the little instrument screen rather than remain trapped inside a retro camera frame.
+The transformation should feel like the player has crossed from the instrument's local diagnostic interface into a view of the other dimension. The world should appear to extend beyond the little instrument screen rather than remain trapped inside a retro camera frame. Once fully booted, the interface is a full-screen scanner-like view of The Realm, not an interface that still looks like a physical science gadget.
 
 ## Returning players
 
@@ -84,9 +88,13 @@ The transformation should feel like the player has crossed from the instrument's
 - The app may play a brief playful line if the player skips the longer ritual. The line should never delay or prevent startup.
 - Preserve the player's planet customization and progress between launches.
 
+## Mystery and optional Easter eggs
+
+Mystery details are confined to the startup/loading screen. Tiny visual details and optional Easter eggs may be discovered by doing certain things out of order. There is no mystery layer during ordinary gameplay.
+
 ## Optional recurring dialogue / ARG idea
 
-There may be optional dialogue for players who repeatedly choose to run the full startup sequence rather than using the quick route. The intended inspiration is the self-aware, playful narration and optional secrets of *The Stanley Parable*, not a direct copy.
+There may be optional dialogue for players who repeatedly choose to run the full startup sequence rather than using the quick route. Keep any such details confined to startup and avoid direct copying of another work.
 
 This could become a lightweight ARG-like layer: unusual comments, rare dialogue, or subtle hints that reward curiosity. It is not required for the first prototype.
 
