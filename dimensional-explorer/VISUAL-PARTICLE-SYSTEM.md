@@ -7,7 +7,6 @@ The Realm is primarily a 2D environment with some sense of depth. Its particle f
 The ordinary environment uses:
 - A dark indigo background.
 - Dots in a slightly lighter, still-dark indigo so they remain visible.
-- Identical background particles.
 
 Do not specify a gradient treatment yet. The exact gradient and glow approach remains undecided.
 
@@ -27,7 +26,7 @@ The background particle field does not wander or animate autonomously.
 - The exact movement mapping, physics, damping, and sensor processing remain open for design and technical testing.
 - Movement should be smooth and comfortable, especially for passenger use. Motion sickness reduction is a design goal, not a guarantee.
 
-All background particles are identical. Their ordinary color is consistent, and the active biome palette replaces that ordinary color scheme.
+The ordinary particle color is consistent, and the active biome palette replaces that ordinary color scheme.
 
 ## Objects
 
