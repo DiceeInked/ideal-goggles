@@ -4,7 +4,7 @@
 
 ## Instructions for Claude
 
-You are helping develop a native iPhone game currently documented under the name **Dimensional Explorer**. The project is being developed with Xogot/Godot in mind, but verify technical compatibility before relying on an API or feature.
+You are helping develop a native iPhone game currently titled **Super Awesome Science**. The project is being developed with Xogot/Godot in mind, but verify technical compatibility before relying on an API or feature.
 
 Before making changes:
 
@@ -19,85 +19,83 @@ Before making changes:
 9. Keep project files organized and update documentation when an approved design decision changes.
 10. Do not claim a feature works merely because code was written. Distinguish implemented, tested, and unverified behavior.
 
-The design documents describe the eventual game as well as the first prototype. They are not permission to implement every described feature immediately. The update roadmap below controls scope.
+The design documents describe the eventual game as well as the first prototype. They are not permission to implement every described feature immediately. The update roadmap controls scope.
+
+## Project identity
+
+- Working title: **Super Awesome Science**.
+- The other dimension is called **The Realm**.
+- The player is an ordinary person.
+- **Crazy Cat Creations** is the fictional science company, device manufacturer, and company responsible for publishing access to this technology through a phone app.
+- The phone is the scientific instrument. The player does not pilot a spaceship.
+- The worldbuilding is fictional science fiction, not real-world science.
 
 ## Update roadmap
 
 Only the first two updates are currently defined. Later updates must not be invented or pre-implemented without the user's direction.
 
-### Update Alpha 1: Free-moving dot field
+### Update Alpha 1: Motion-responsive particle field
 
-**Scope: the dot field and its counter only.**
+Implement only the basic particle field:
+- A dark indigo background.
+- Identical, visible dots in a slightly lighter, still-dark indigo.
+- The particle field extends beyond the screen and should feel spatially continuous.
+- When the player is stationary, the field remains still.
+- The field responds as a whole to the player's real-world movement, creating the impression that the player is moving through it.
+- Use a smooth movement model designed with comfort in mind, especially for passenger use.
+- Keep the implementation small, stable, and testable.
 
-Implement:
-- A clean, dark background.
-- A field of 256 small dots when no objects are present.
-- Dots that wander continuously and smoothly.
-- A visually polished but restrained appearance, with individually visible dots and subtle gradient/glow treatment.
-- A visible counter showing the current number of free dots.
-- A structure that can be extended later, without implementing later gameplay now.
+Do not add:
+- A particle counter.
+- Autonomous particle wandering.
+- Objects or asteroids.
+- Particle-to-object assembly.
+- Resource collection, planet customization, creatures, or society systems.
+- The full tutorial or boot sequence unless the user explicitly adds it to this update.
 
-For this update:
-- There are no asteroids.
-- There is no resource collection.
-- There is no planet customization.
-- There are no creatures or society systems.
-- Do not build the full tutorial or boot sequence unless the user explicitly adds it to this update.
-- Do not implement object-formation behavior yet.
-- Do not add unnecessary menus, story screens, or speculative mechanics.
+The exact sensor mapping and implementation details remain subject to technical verification and design decisions.
 
-The purpose is to establish and polish the core particle field and counter. The first version should be small, stable, and easy to test.
+### Update Alpha 2: Pre-formed objects
 
-### Update Alpha 2: Asteroids
+Build on the completed Alpha 1 field.
 
-Build on the completed Alpha 1 particle field.
+Add objects, beginning with asteroids:
+- Objects enter the visible area already formed.
+- Each object has its own complete set of dots needed to display it.
+- Objects do not assemble from the surrounding background particles.
+- Background particles continue to respond to player movement as a field.
+- Object movement, appearance, and interaction details must follow later design decisions and must not be invented.
 
-Add:
-- Asteroids that can appear in the visible game space.
-- Particle-based asteroid silhouettes.
-- Smooth transitions as particles leave free wandering and form asteroid shapes.
-- The free-particle count rule from `VISUAL-PARTICLE-SYSTEM.md`: 256 with no visible objects, 128 with one visible object, 64 with two, then 32, 16, 8, 4, 2, and 1 as visible objects increase.
-- Object particle populations that can independently grow or shrink as needed. The free-particle count is not a total-particle cap.
-- Smooth dissolution and return to free wandering when an asteroid leaves the visible screen.
+Do not bring back the previous free-particle allocation/halving system. That system has been replaced.
 
-Do not assume all asteroids need equal particle counts. Use enough object particles to achieve the intended silhouette and appearance. Preserve individual dot visibility when particles overlap.
+Do not add resource collection, planet editing, creatures, society simulation, or other later systems unless the user explicitly changes the scope.
 
-Do not add resource collection, planet editing, creatures, society simulation, or other later systems in Alpha 2 unless the user explicitly changes the scope.
+## Device and startup identity
 
-## Core project identity
+Before each startup tutorial/ritual, show the device powered off with a black screen. The player can rotate it to inspect the back, including fictional model numbers and technical specifications, or tap it to start. The retro instrument interface is part of startup. After the glitch transition, the interface becomes a full-screen scanner-like view of The Realm rather than continuing to look like a physical gadget.
 
-The player does not pilot a spaceship. The iPhone is the fictional scientific instrument that connects the player to another dimension. The player physically moves in the real world, and the phone's sensors are intended to translate that movement into exploration in the connected dimension.
+See `BOOT-SEQUENCE.md` for the sequence.
 
-The other dimension is fictional science fiction. Its development age and scientific terminology are invented worldbuilding, not real-world scientific claims.
+## Current particle-system rules
 
-The initial experience eventually uses a retro, monochrome, pixelated scientific-device interface. A tutorial and startup sequence establish the connection, followed by a glitching transition into a colorful particle-based world. The full boot sequence is documented in `BOOT-SEQUENCE.md`, but it is not part of Alpha 1 unless explicitly requested.
-
-## Important particle-system distinction
-
-The free-particle count and object-particle count are separate concepts.
-
-- Free particles follow the halving sequence as the number of visible objects increases.
-- There must always be at least one free particle.
-- Object particles are not limited by the free-particle count and are not constrained by a fixed total particle budget.
-- Object particles may be created, duplicated, split, shrunk, merged, or removed smoothly to achieve a clean silhouette.
-- When an object leaves the screen, its particles should smoothly return to the free field and the free count should update accordingly.
-
-See `VISUAL-PARTICLE-SYSTEM.md` for the full description.
+- All background particles are identical.
+- The ordinary background palette is dark indigo with dots in a slightly lighter dark indigo.
+- In a biome, the ordinary indigo colors are replaced by that biome's color scheme.
+- Gradient treatment is deliberately unspecified for now. Do not lock in a gradient design or assume one.
+- The particle field is still when the player is stationary and responds collectively to movement.
+- Objects enter already formed with their own required dots. There is no particle assembly system.
 
 ## What is not finalized
 
-Do not guess the answers to unresolved design questions. Ask the user when a decision is needed. Examples include:
-- Final game title and fictional dimension name.
-- Exact visual palette and particle behavior parameters.
-- Exact mapping from real-world movement to virtual movement.
+Do not guess unresolved decisions. Ask when a decision is needed. Examples include:
+- Exact movement-to-world mapping and comfort settings.
 - Minimum supported iPhone and iOS versions.
-- Sensor and camera implementation details.
-- Exact asteroid varieties and discovery rules.
+- Sensor implementation and permission details.
+- Exact biome designs and transitions.
+- Asteroid varieties, behavior, and discovery rules.
 - Later resource, planet, creature, and society mechanics.
 
 ## Definition of done for each update
-
-An update is not complete just because the project opens or code compiles.
 
 For the requested update, provide:
 - A concise list of implemented features.
