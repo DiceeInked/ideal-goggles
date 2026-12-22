@@ -22,7 +22,7 @@ The game does not require one-to-one geographic realism. A mile travelled in rea
 
 1. **An accessible scientific technology.** Crazy Cat Creations has published access to the technology through a phone app.
 2. **Physical exploration matters.** Real-world movement is translated into exploration in The Realm.
-3. **A continuous particle environment.** Identical dots form the background field, which extends beyond the screen and responds collectively to movement.
+3. **A continuous particle environment.** Dots form the background field, which extends beyond the screen and responds collectively to movement.
 4. **Atmosphere through biomes.** Different areas can replace the ordinary indigo palette with distinct colors and environmental effects.
 5. **Smoothness is a core feature.** Motion and interface interactions should feel deliberate and polished.
 6. **Discovery before complexity.** The first prototype proves movement and the visual environment before later gameplay systems are introduced.
