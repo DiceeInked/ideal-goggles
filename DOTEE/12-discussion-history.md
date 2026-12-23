@@ -58,6 +58,12 @@ Resulting direction:
 - Keep unresolved audio and architecture decisions explicit.
 - Do not present unfinished work as complete.
 
+## 2026-12-23: Mutual connection range clarified
+
+The user confirmed that a mutual connection should keep the two connected participants audible to each other at 100% volume even when they are more than 16 world units apart. This override is symmetric in both directions and applies to that connected pair. Unconnected participants remain subject to the normal 16-unit / 50% rule.
+
+The pairwise range rule is now confirmed. Third-party mixing behavior, connection lifecycle details, and normal-grid connection visuals remain open.
+
 ## Documentation status
 
 This file records decisions and changes; it is not proof that the audio system has been implemented or tested.
