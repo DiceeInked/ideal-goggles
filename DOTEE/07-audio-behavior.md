@@ -18,16 +18,23 @@ Distance must be calculated from synchronized world-space participant positions,
 
 ## Mutual connections
 
-A mutual connection is intended to make the connected participants' audio clearer/louder. The user has specified reciprocal connection behavior and support for multiple simultaneous connections in earlier project decisions.
+A mutual connection overrides the normal proximity limit for the connected pair:
+- Each connected participant hears the other at 100% volume.
+- This applies in both directions.
+- The pair remains audible to each other at 100% even when they are more than 16 world units apart.
+- The 16-unit / 50% rule continues to apply to unconnected participants.
 
-The following details are still open and must not be silently invented:
-- Whether a connected participant remains audible at 100% beyond the 16-unit range.
-- Whether connection overrides proximity in both directions.
+A mutual connection is established when both participants have initiated toward each other. Multiple simultaneous mutual connections must be supported.
+
+The following details remain open and must not be silently invented:
 - Whether pending requests expire or can be cancelled.
 - How an established connection is disconnected.
 - How a listener's mix behaves when several connection pairs overlap.
 - Whether connecting A-B changes how A and B are mixed for a third listener C who is connected to one of them.
-- Whether audio gain is applied independently per listener and remote speaker (the implementation should support this architecture even while policy is being finalized).
+- Whether any third-party muffling or reduced-volume rule applies in the normal grid world. The earlier 50% and muffling behavior was described for the parked Sun/public-room concept and must not be assumed to apply here.
+- How a listener's mix is balanced when several connected speakers are active simultaneously.
+
+Audio gain must be applied independently per listener and per remote speaker. Do not apply one participant's connection state as a global gain change for every listener.
 
 ## Audio quality and lifecycle requirements
 
@@ -58,7 +65,8 @@ Before calling audio complete, test at minimum:
 - Microphone permission granted, denied, and unavailable.
 - Mute/unmute and leaving fully stop local capture as intended.
 - Unconnected audio is 50% at 16 units and inaudible beyond 16.
-- World-space movement changes audibility without camera zoom changing it.
+- Mutually connected participants hear each other at 100% in both directions, including beyond 16 units.
+- World-space movement changes unconnected audibility without camera zoom changing it.
 - Connection state is mutual and consistent for both participants.
 - Multiple simultaneous connections do not break other audio streams.
 - Network interruption, reconnect, and participant departure clean up correctly.
