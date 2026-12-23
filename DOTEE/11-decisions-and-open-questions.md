@@ -1,113 +1,86 @@
 # 11 - Decisions and Open Questions
 
-This file is the current decision register. Use it to prevent earlier tentative ideas from overriding later explicit corrections.
+This is the current decision register. Latest explicit user direction supersedes older project plans.
 
 ## Confirmed current decisions
 
 | Topic | Current decision |
 |---|---|
 | Project name | DOTEE, all caps |
-| Primary environment | White 2D plane with evenly spaced light-gray dots |
-| Ordinary dot | Small light-gray circle |
-| Local committed dot | Twice ordinary diameter |
-| Local color | User-selected light pastel color |
-| Color control | Simple hue wheel |
-| Identifier | Up to three characters displayed on the dot |
-| Initial camera | Centered on the local committed dot |
+| Core experience | Spatial voice chat represented by dots on a navigable 2D plane |
+| Immediate priority | Real-time audio communication and spatial audio |
+| Current visual foundation | White 2D plane with evenly spaced light-gray dots |
+| Local committed dot | Four times ordinary dot radius in current implementation |
+| Local color | User-selected color |
+| Identifier | Up to three characters |
 | Navigation | Drag the plane/view |
 | Preview target | Grid dot nearest the center of the screen |
-| Preview size | Grows to twice ordinary size |
-| Preview color | Remains gray; does not take the user's color |
-| Selection changes | Old preview shrinks; new preview grows smoothly |
-| Commit | Release commits the preview-selected dot |
-| Post-release camera | Smoothly centers the committed dot |
-| Post-release color | Committed dot adopts the user's pastel color |
-| Sun | Huge yellow circle at center of world |
-| Sun entry | User can enter; earlier blocking idea was reversed |
-| Sun transition | Zoom out to show entire Sun; grid fades |
-| Sun interior | Dark gray |
-| Outside of Sun in Sun view | Sun-yellow |
-| Sun participants | Dots retain individual customized colors |
-| Sun public audio | Everyone hears everyone at equal default volume |
-| Sun connection request | Tap creates thin gray line |
-| Mutual connection | Other participant taps back |
-| Connected line | Gradient between the two pastel colors |
-| Multiple connections | Allowed simultaneously |
-| Connected-pair audio | Pair hears each other at 100% |
-| Other listeners | Both connected speakers are at 50% and slightly muffled for everyone else |
-| Normal-world unconnected audio | Audible only within 16 units, at 50%; inaudible beyond |
-| Immediate development priority | Visual/movement prototype only |
-| Current named tools | GitHub and Vercel |
+| Preview color | Gray during drag; takes user color only after release/commit |
+| Commit | Release commits the preview-selected grid point |
+| Normal-world unconnected audio | 50% volume at distance ≤16 world units |
+| Beyond unconnected range | Inaudible at distance >16 world units |
+| Threshold | Exactly 16 units is within range |
+| Mutual connection audio | 100% volume in both directions, regardless of distance |
+| Connection range override | A mutual connection overrides the 16-unit cutoff for that connected pair only |
+| Multiple connections | Must be supported |
+| Sun | Parked; removed from active prototype for now |
+| Video calling | Not currently specified |
+| Current approved tools | GitHub and Vercel |
+| Browser priority | iPhone Safari must be tested |
 
-## Explicit corrections / superseded ideas
+## Superseded or parked ideas
+
+### Sun/public room
+
+The Sun was previously a central yellow landmark and public room with a zoom transition and shared-room audio. The user has now asked to remove it for the time being and focus on audio communication. It is parked, not permanently deleted from project history.
+
+### Immediate development priority
+
+Older roadmap versions prioritized completing all movement and Sun visuals before audio. The current priority is audio-first, while preserving the already working movement foundation.
 
 ### Preview dot color
-**Old mistaken interpretation:** The preview dot takes the user's pastel color while hovering.
 
-**Current decision:** The preview dot stays gray while it is enlarged. It takes the user's pastel color only after release/commit.
-
-### Entering the Sun
-**Earlier tentative idea:** The user cannot physically enter the Sun and movement is constrained around its edge.
-
-**Current decision:** The user can enter the Sun. Releasing after moving into it triggers the zoomed-out public-room view.
-
-### Sun participant colors
-**Possible mistaken interpretation:** Participant dots become gray inside the Sun.
-
-**Current decision:** Participants retain their own individual customized pastel colors. The Sun's interior background is dark gray.
-
-### Connected-speaker audio
-**Old incomplete interpretation:** Only one direction or one listener's audio changes.
-
-**Current decision:** Both connected participants' voices are reduced to 50% and slightly muffled for everyone else in the room. The connected pair hear each other at 100%.
+The preview dot stays gray while enlarged during dragging. It adopts the user's color only after release/commit.
 
 ### Normal-world proximity threshold
-**Earlier broad wording:** Unconnected voices fade with distance.
 
-**Current clarification:** An unconnected participant is audible only when at distance 16 units or less, at 50% volume; beyond 16 units the voice is fully inaudible.
+For unconnected participants, the current rule is a strict 16-unit cutoff: 50% volume at or inside 16 units, zero beyond. Do not use gradual distance fading unless the user changes the rule.
 
-## Open questions: visual/movement
+### Mutual connection range
 
-1. What is the exact grid spacing in pixels/world units?
-2. What is the ordinary dot diameter?
-3. Does zooming out make grid dots appear smaller and closer together, or should their screen spacing remain fixed? This was the last question asked before the documentation request and is still unanswered.
-4. Is manual zoom available during ordinary navigation, or is zoom only used for the Sun transition?
-5. What are the animation durations/easing curves for preview growth/shrink and camera recentering?
-6. Should the preview dot display the user's initials while it is gray and uncommitted?
-7. Is the grid world truly infinite, or simply large enough to feel continuous?
-8. What are the Sun's exact world-space dimensions and entry boundary?
-9. What is the exact exit transition from the Sun back to the grid?
-10. What participant-dot size should be used inside the Sun?
-11. Should haptic ticks be added when the preview selection changes or commits? This was mentioned as desirable if feasible, but is not required.
+An earlier open question asked whether mutual connections should override the 16-unit range. The user confirmed that they should: connected participants hear each other at 100% in both directions even when farther than 16 units apart. This is a pair-specific override; it does not change the rules for unconnected participants.
 
-## Open questions: identity
+## Open questions: audio and connections
 
-1. What character set is accepted for the three-character identifier?
-2. Is the identifier optional?
-3. Should color and initials persist after reload or between devices?
-4. What is the default color before customization?
+1. Can a pending one-sided request be cancelled? How?
+2. How does either participant disconnect an established mutual connection?
+3. Do pending requests or mutual connections expire?
+4. What happens to connections when a participant leaves or reconnects?
+5. How should audio be mixed for a listener who has multiple simultaneous connections?
+6. If A-B are connected, how does listener C hear A and B when C is connected to A, B, both, or neither?
+7. Should third-party listeners hear connected speakers at reduced volume or with muffling in the normal grid? The earlier rule was part of the parked Sun/public-room concept and is not automatically active.
+8. Should connection lines be displayed in the normal grid world, and if so, how?
+9. What is the expected initial maximum number of participants in one room?
 
-## Open questions: connections/audio
+## Open questions: architecture
 
-1. Can a pending one-sided gray-line request be cancelled, and how?
-2. How does a participant disconnect an established mutual connection?
-3. What happens to connections if a participant leaves the Sun?
-4. Does a connection persist after re-entry?
-5. Does a normal-world mutual connection remain audible at 100% beyond the 16-unit range?
-6. How should audio mixing behave when a listener has several simultaneous connections?
-7. Does connecting A-B change how A and B are heard by every other participant regardless of whether those other participants are connected to one of them? Current wording says the voices are reduced/muffled for everyone else, but complex overlapping cases need precise rules.
+1. Which signaling/room service is acceptable?
+2. Is a small peer-to-peer proof sufficient initially, or is a managed SFU/media service needed from the start?
+3. What TURN provider/relay strategy is acceptable, including recurring costs?
+4. What session identity/authentication model is needed for the first real test?
+5. What privacy and retention rules should apply to participant metadata and any diagnostic data?
 
-## Open questions: implementation
+WebRTC is the leading browser media candidate, but no complete backend or signaling architecture has been approved. Do not add services or incur costs without approval.
 
-1. Which rendering approach should be used (Canvas 2D, SVG, DOM, etc.)?
-2. Should the first prototype be a single index.html or a small multi-file app?
-3. What real-time signaling/backend service will be used when multiplayer begins? GitHub and Vercel are the currently stated tools; no additional platform should be assumed.
-4. What is the eventual participant capacity for the Sun?
+## Open questions: visual and identity
+
+Older movement questions remain recorded in the movement/identity specifications. Do not let them block audio architecture unless a decision materially affects the spatial coordinate model or audio experience.
 
 ## How to update this register
 
 When the user makes a new decision:
-- Update the relevant specification file.
+- Update the relevant specification.
 - Update this register.
-- If a decision supersedes an earlier one, record the old idea under the corrections section rather than leaving both as equal current rules.
-- Keep unanswered questions open. Do not turn guesses into decisions.
+- Mark the old decision as superseded rather than leaving contradictory rules.
+- Keep unanswered questions open.
+- Do not convert an implementation guess into a confirmed product decision.

@@ -2,163 +2,105 @@
 
 ## Guiding rule
 
-Build and test the visual/movement foundation before implementing audio or multiplayer. Each milestone should be small enough to verify independently.
+The movement foundation already exists and appears to be working in the user's current testing. Preserve it. The next product priority is spatial voice communication. Work should be fully specified, implemented, tested, audited, and cleaned before presenting a finished result.
 
-## Phase 0: Documentation and specification
+## Phase 0: Current direction and repository preparation
 
-**Goal:** Preserve the concept and decisions in this folder.
+**Goal:** Make the active scope unambiguous.
+
+- Remove the Sun from the active prototype.
+- Preserve the Sun concept as parked documentation.
+- Establish repository-level agent instructions.
+- Align README, audio specification, technical direction, and decision register.
+- Record the current implementation and testing baseline.
+
+## Phase 1: Audio requirements and architecture decision
+
+**Goal:** Resolve decisions that would otherwise cause expensive rework.
 
 Deliverables:
-- Project overview.
-- Visual and movement specification.
-- Sun specification.
-- Future audio and connection specification.
-- Open questions and development roadmap.
+- Precise connection lifecycle and cancellation/disconnect behavior.
+- Deterministic rules for overlapping connections and per-listener mixes.
+- Expected initial participant capacity.
+- Comparison of signaling/room services and media topology.
+- STUN/TURN and relay strategy.
+- Cost, privacy, reliability, and iPhone Safari evaluation.
+- Acceptance-test plan.
 
-Status: Documentation archive. No DOTEE implementation is claimed by this document.
+Confirmed audio rules to carry into the architecture:
+- Unconnected participants are audible at 50% volume at distances ≤16 world units and inaudible beyond 16.
+- A mutual connection overrides that cutoff symmetrically: the connected pair hears each other at 100% regardless of distance.
 
-## Phase 1: Static grid
+Do not start substantial network/audio implementation until material architecture decisions are approved.
 
-**Goal:** Establish the simplest visual world.
+## Phase 2: Real-time participant presence
 
-Requirements:
-- White background.
-- Evenly spaced light-gray dots.
-- Clean, minimal presentation.
-- Grid fills the viewport and can represent a larger world.
+**Goal:** Establish reliable shared participant state without yet claiming audio is complete.
 
-No movement or audio required yet.
+Potential deliverables, subject to architecture approval:
+- Room join/leave.
+- Stable participant identity for a session.
+- Synchronization of world positions, color, and initials.
+- Disconnect/reconnect and stale-participant cleanup.
+- Tests with multiple browser instances.
 
-Acceptance checks:
-- Grid spacing is consistent.
-- Dot color is visibly light gray against white.
-- Layout works on the target iPhone viewport.
-- No unwanted page scrolling or browser UI interference.
+## Phase 3: Two-participant audio proof
 
-## Phase 2: Local participant identity
+**Goal:** Verify the complete audio path with the smallest useful participant count.
 
-**Goal:** Show the user's committed position.
+Acceptance:
+- Explicit microphone permission.
+- Two-way audio between two independent clients.
+- Mute/unmute and leave cleanup.
+- Reliable signaling and reconnect behavior.
+- iPhone Safari playback and permission tests.
+- No duplicate streams or persistent capture after leaving.
 
-Requirements:
-- One local dot centered on initial load.
-- Local dot is twice the diameter of ordinary dots.
-- Hue-wheel color selection constrained to a light/pastel result.
-- Up to three characters displayed on the local dot.
+## Phase 4: Spatial audio rules
 
-Acceptance checks:
-- Color picker changes the dot's fill.
-- Identifier length never exceeds three characters.
-- Local dot is centered and visually distinct.
+**Goal:** Apply the agreed proximity and mutual-connection model.
 
-## Phase 3: Dragging and center-based preview selection
+Acceptance:
+- Unconnected audio at 50% at distances ≤16 world units.
+- Unconnected audio inaudible at distances >16 units.
+- Mutually connected participants hear each other at 100% in both directions, regardless of distance.
+- Camera movement and zoom do not affect world-space audio distance.
+- Gain is applied independently for each listener and remote participant.
+- Edge cases and position-update latency are tested.
 
-**Goal:** Implement the defining movement mechanic.
+## Phase 5: Mutual connections and advanced mixing
 
-Requirements:
-- Touch drag navigates the grid/camera.
-- Nearest grid dot to screen center is selected.
-- Only the selected dot grows.
-- Preview dot grows to twice normal size but remains gray.
-- Previous preview dot shrinks to ordinary size when selection changes.
+**Goal:** Add reciprocal connection state and complete the remaining mix behavior.
 
-Acceptance checks:
-- Dragging changes which grid point is nearest screen center.
-- The nearest dot is always the preview target.
-- Preview remains gray during dragging.
-- Old/new selection transitions are smooth.
-- Selection is based on nearest-dot identity, not continuous distance scaling.
+Only begin advanced mixing/UI work after the remaining open rules in [07 - Audio Behavior](07-audio-behavior.md) and [08 - Connections](08-connections.md) are resolved.
 
-## Phase 4: Release and commit
+Acceptance:
+- Mutual connection lifecycle behaves consistently.
+- Multiple simultaneous connections work.
+- Per-listener mixes match the approved rules.
+- Disconnect, participant departure, and reconnect cases are covered.
 
-**Goal:** Make the previewed grid position become the user's actual position.
+## Phase 6: Final polish and release readiness
 
-Requirements:
-- Releasing commits the current preview dot.
-- Camera smoothly centers the selected dot.
-- Committed dot takes the user's pastel color.
-- Committed dot remains double size.
-- Initials appear on the committed dot.
+- Review usability and status feedback.
+- Check iPhone Safari and desktop browsers.
+- Profile CPU, memory, network, and battery impact.
+- Review privacy and microphone lifecycle.
+- Remove dead code and temporary assets.
+- Update documentation and final test report.
+- Use a preview deployment before any production release.
 
-Acceptance checks:
-- No position commit happens before release.
-- On release, the correct selected grid dot becomes the participant position.
-- Camera finishes centered on that position.
-- Color change occurs on commit, not preview.
+## Parked feature: The Sun
 
-## Phase 5: Sun in the normal world
+The Sun/public-room visual concept is not on the active roadmap. It may be reconsidered only after an explicit user request and a review of how its public-room audio model fits the implemented spatial-audio architecture.
 
-**Goal:** Introduce the central landmark.
+## Milestone completion discipline
 
-Requirements:
-- Very large yellow Sun at the center of the grid.
-- It is visually distinct from ordinary dots.
-- User can navigate into it.
-
-Open implementation details:
-- Exact size/radius.
-- Exact entry boundary.
-- How the Sun is drawn relative to grid dots.
-
-## Phase 6: Sun entry/exit visual transition
-
-**Goal:** Create the public-room view without networking.
-
-Requirements:
-- Releasing after moving into the Sun enters Sun mode.
-- Camera zooms out to show the whole Sun.
-- Grid fades away.
-- Sun interior becomes dark gray.
-- Outside region becomes Sun-yellow.
-- Simulated participant dots can be used to test layout.
-- Participant dots retain individual pastel colors.
-- Dragging outside the Sun can leave.
-
-No actual shared room/networking required yet.
-
-## Phase 7: Visual polish and mobile verification
-
-**Goal:** Refine the movement and transition until it feels right.
-
-Possible items, subject to user approval:
-- Fine-tune animation easing/duration.
-- Improve touch responsiveness.
-- Test edge cases around selecting adjacent dots.
-- Test entry/exit transitions.
-- Optional haptic feedback if browser/device support is confirmed.
-
-Do not add unrequested visual effects.
-
-## Phase 8: Multiplayer and room state (deferred)
-
-Only begin after the user approves the visual foundation.
-
-Future requirements:
-- Shared participant list/positions.
-- Sun membership.
-- Participant color and initials synchronization.
-- Join/leave handling.
-- Multiple participants visible in the Sun.
-
-Choose the real-time backend/signaling architecture before implementation.
-
-## Phase 9: Audio and connections (deferred)
-
-Only after multiplayer state is stable:
-- WebRTC audio.
-- Normal-world 16-unit proximity audio.
-- Sun public-room audio.
-- Reciprocal tap connections.
-- Multiple simultaneous connections.
-- Gradient connection lines.
-- Per-listener 50%/100% mix rules.
-- Subtle muffling for connected voices as heard by everyone else.
-
-## Milestone discipline
-
-At every phase:
-1. State the exact goal.
-2. Change only what is needed for that goal.
-3. Test the result.
-4. Report what was tested and what was not.
-5. Fix regressions before moving forward.
-6. Keep the repository understandable and remove obsolete files only when safe.
+A milestone is not done until:
+1. Requirements and acceptance criteria are clear.
+2. The implementation is complete for that scope.
+3. Relevant tests pass.
+4. Regressions are checked.
+5. Bugs found during audit are fixed and retested.
+6. Documentation matches the result.
+7. Remaining limitations are stated accurately.

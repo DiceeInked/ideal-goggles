@@ -1,84 +1,62 @@
 # 09 - Technical Direction and Constraints
 
-## Current project tools
+## Approved project tools
 
-The user's stated current development workflow is:
+The user's current development workflow is:
 - GitHub for source control and repository storage.
-- Vercel for hosting/deployment.
+- Vercel for front-end hosting/deployment.
 
-Do not assume that Supabase or another hosted backend has been approved. A persistent real-time server/signaling solution may eventually be required, but it must be discussed before adding a new service.
+Do not assume another backend, database, signaling provider, or paid service has been approved. Propose and compare options before adding one.
 
-## First prototype scope
+## Current implementation
 
-The first prototype is a visual/movement experiment, not the complete calling application.
+The active prototype is a lightweight single-page HTML/CSS/JavaScript app using Canvas 2D. It has a working movement and local identity foundation. The Sun has been removed from the active prototype.
 
-It should be possible to open and test on the user's iPhone.
+Do not rewrite the existing movement system as a side effect of adding audio. Keep visual navigation and world-coordinate logic stable, testable, and independent from audio transport.
 
-A simple single-file index.html was suggested as a possible starting point to keep the first experiment easy to understand and inspect. This is a proposal, not yet a permanent architecture decision.
+## Audio architecture
 
-Avoid building the full backend before the movement mechanic is validated.
+WebRTC is the leading browser technology candidate for live audio, but it is not a complete application architecture. Before implementation, choose and document:
+- Room and participant identity/presence model.
+- Signaling transport and service.
+- Peer topology and expected room size.
+- STUN/TURN and relay fallback.
+- Position and connection-state synchronization.
+- Per-listener audio routing and gain/filter graph.
+- Reconnection, timeout, stale-session, and cleanup behavior.
+- Authentication/authorization and basic abuse controls.
+- Privacy, data retention, and recurring service costs.
 
-## World coordinates and rendering
+A peer-to-peer full mesh may be acceptable for a small initial experiment but should not be assumed to scale to arbitrary room sizes. Evaluate an SFU or managed media service if expected participant count warrants it.
 
-The movement implementation should distinguish:
-- World/grid coordinates.
-- Camera position/offset.
-- Screen center.
-- Nearest grid point to screen center.
-- Preview-selected grid point.
-- Committed participant position.
+Vercel can host the front end and suitable serverless endpoints, but do not assume an ordinary short-lived serverless function is a persistent WebSocket/signaling server. Verify the limits and capabilities of any proposed service before choosing it.
 
-The implementation should not treat the player's colored dot as a free-floating cursor that can stop between grid points. A committed position corresponds to a grid point.
+## Spatial model
 
-The grid can be rendered efficiently from the visible region, but the visual behavior should preserve the impression of a broad, continuous dot plane.
+Audio distance must use stable world coordinates:
+- Each participant has a synchronized world position.
+- Distance is calculated in world units.
+- Screen position, camera offset, device pixel ratio, and zoom are presentation details and must not affect audibility.
+- Position updates must be timestamped or otherwise handled to avoid stale or jittery audio decisions.
 
-The exact rendering approach (Canvas 2D, SVG, DOM, or another method) has not been selected.
+Grid position is discrete in the current movement concept. Preserve this unless the user approves a different position model.
 
-## Mobile input
+## iPhone Safari
 
-The first prototype should work with touch dragging on iPhone. Pointer/touch handling should avoid accidental page scrolling, text selection, or browser gestures interfering with the navigation interaction.
+Treat iPhone Safari as a first-class target. Verify:
+- User-gesture microphone permission.
+- Audio playback unlock/resume behavior.
+- AudioContext lifecycle.
+- Background/foreground transitions.
+- Screen lock and interruption behavior.
+- Device switching and route changes where possible.
+- Touch interaction while audio is active.
+- Memory, CPU, and battery impact.
 
-The exact zoom gestures and whether pinch-to-zoom is supported remain open.
+Do not promise uninterrupted background audio unless verified on the target platform.
 
-## Future multiplayer architecture
+## Development standard
 
-The eventual application needs shared participant identities and positions, plus a shared public room inside the Sun.
+Use the implementation repository's root `AGENTS.md` as the detailed engineering protocol. The required process is: understand, plan, implement, test, audit/clean, then deliver. A build or syntax check alone is not a complete browser/device test.
 
-Real-time synchronization will be required for:
-- Participant joining/leaving.
-- Participant position updates.
-- Participant colors and short identifiers.
-- Sun membership.
-- Connection-request state.
-- Mutual connection state.
-
-The exact backend, database, signaling server, hosting arrangement, and scaling strategy are not decided.
-
-Vercel can host the front-end, but persistent real-time signaling and room coordination must be architected deliberately. Do not assume a standard short-lived serverless request is equivalent to a persistent signaling service.
-
-## Future audio technology
-
-WebRTC is a likely browser technology for real-time microphone audio. It has not yet been implemented or tested for DOTEE.
-
-Future work will need to address:
-- Microphone permission and capture.
-- Connection/signaling establishment.
-- Audio routing/mixing.
-- Per-listener volume behavior.
-- Subtle muffling/filtering for selected voices.
-- Mobile browser audio lifecycle and permissions.
-- User privacy and clear microphone state.
-
-None of this belongs in the first movement prototype.
-
-## Development and verification standards
-
-The user prefers:
-- Incremental, testable milestones.
-- Claims grounded in actual tests.
-- Clear identification of assumptions and unknowns.
-- Avoidance of large speculative rebuilds.
-- Cleanup of obsolete/unused files when appropriate.
-- Testing on the actual iPhone before declaring mobile behavior successful.
-
-Do not claim that a feature works merely because code was written or a deployment succeeded. Distinguish implementation, deployment, and user-tested success.
+Never claim a feature works merely because its code exists or a deployment succeeds. Clearly distinguish static checks, automated tests, mocked tests, browser tests, deployed tests, and real-device tests.

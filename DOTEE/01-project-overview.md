@@ -2,43 +2,56 @@
 
 ## What DOTEE is
 
-DOTEE is a shared spatial audio-chat environment. Participants are represented by colored dots on a two-dimensional navigable plane rather than by video tiles or conventional character avatars.
+DOTEE is a spatial voice-chat environment. Participants are represented by colored dots on a navigable two-dimensional plane rather than video tiles or conventional character avatars.
 
-The experience has two main contexts:
+The dot grid is the visual interface. Participants' positions determine who is nearby and therefore who can be heard. The primary product value is spatial audio communication, not the Sun or a conventional group-call layout.
 
-1. **The normal grid world:** a white field with evenly spaced light-gray dots. A participant navigates between grid positions by dragging.
-2. **The Sun:** a large yellow circular public room at the center of the world. Entering it changes the camera and visual presentation. People inside it appear as colored dots and can talk in a shared room.
+## Current direction
 
-The visual system is the foundation. Audio and multiplayer are later layers that should be built only after movement, selection, camera behavior, and the Sun transition feel correct.
+**Audio-first.** The existing movement and identity prototype is the foundation. The next major development effort should establish reliable real-time voice communication, shared participant positions, and deterministic per-listener spatial audio.
+
+The Sun/public-room concept is parked and removed from the active prototype. It remains in the documentation as a deferred idea. Do not build or restore it unless the user explicitly reopens that scope.
+
+## Existing visual foundation
+
+The current prototype includes:
+- A white field with evenly spaced light-gray dots.
+- A local participant position represented by a larger colored dot.
+- Up to three identifying characters.
+- Drag navigation across the grid.
+- Center-based preview selection.
+- Gray preview state while dragging.
+- Release-to-commit behavior and smooth camera recentering.
+
+The implementation's current sizing is four times the ordinary dot radius. Some older specifications refer to a different ratio; the current implementation and latest user-approved state take precedence unless the user changes it.
+
+Preserve this working behavior while adding communication features.
+
+## Confirmed normal-world audio behavior
+
+- Unconnected participants are audible only when their world-space distance is 16 units or less.
+- Within that radius, an unconnected participant is heard at 50% volume.
+- Beyond 16 units, an unconnected participant is inaudible.
+- Exactly 16 units is inside the audible range.
+- Mutual connections are intended to make connected audio clearer/louder.
+- More than one mutual connection may exist at the same time.
+
+The precise behavior of connected participants beyond 16 units and the audio mix for overlapping connection pairs remain open. Do not infer a final rule.
 
 ## Design principles
 
-- **Dots are the interface.** Avoid unnecessary avatar art, panels, buttons, labels, or decorative clutter.
-- **Position is grid-based.** A participant commits to a grid dot rather than stopping at an arbitrary point between dots.
-- **Preview is not commitment.** A highlighted dot is only a candidate destination until the user releases.
-- **Center determines selection.** The grid dot nearest the center of the screen is the preview target.
-- **Transitions communicate state.** Smooth size and color transitions should make preview, commitment, and room entry understandable without extra UI.
-- **The Sun is a place.** It is both the central visual landmark and the public shared room.
-- **Build in verified milestones.** Make a small working milestone, test it, then continue.
+- **Dots are the interface:** avoid unnecessary avatar art, panels, buttons, labels, and decorative clutter.
+- **Position is meaningful:** use stable world coordinates, not screen pixels, to calculate distance.
+- **Preview is not commitment:** a highlighted destination is provisional until release.
+- **Audio rules are per listener:** one listener's connection state must not accidentally alter every other listener's mix.
+- **Transitions communicate state:** visual changes should make selection and connection state understandable.
+- **Build complete increments:** clarify requirements, plan, implement, test, audit, and only then present a finished change.
 
-## Primary user experience
+## Not currently specified
 
-A participant opens DOTEE and sees a white dot grid. Their own position is represented by a dot in the center of the screen. Their dot is twice the diameter of ordinary grid dots, colored with their chosen pastel color, and can display up to three identifying characters.
-
-The camera begins locked onto the participant's committed dot. Dragging navigates the plane. As the user drags, the center of the screen moves relative to the grid and the nearest dot becomes the preview selection. The preview dot grows but stays gray. The previous preview dot shrinks back to normal size. Releasing commits the selected grid position, causes it to adopt the participant's color, and smoothly recenters the camera on it.
-
-At the center of the plane is the Sun. A participant can navigate into it and release to enter the public-room view. Inside, the grid fades away and the view zooms out to show the entire Sun and its participants. The Sun's interior is dark gray; the world outside the Sun takes on the Sun's yellow color. Participants retain their own pastel dot colors.
-
-## Eventual social experience
-
-Inside the Sun, everyone can hear everyone else at the same default room volume. Tapping another participant creates a gray line between the two dots, indicating a one-sided connection request. The other participant can tap back. Once both have tapped each other, the line becomes a gradient from one participant's pastel color to the other's. Multiple mutual connections can exist simultaneously.
-
-A mutual connection changes the audio mix for the room: the two connected participants hear each other at full volume, while their voices are reduced to 50% and slightly muffled for everyone else. The effect applies to both connected speakers, not just one speaker or one listener.
-
-Outside the Sun, the proximity-audio concept uses a 16-unit hearing radius. Unconnected participants are audible only when within 16 units, at 50% volume; outside that radius they are inaudible. Tapping a participant establishes a mutual connection and increases connected audio to full volume. This audio system is deferred.
-
-## Current scope
-
-The first implementation should be a visual/movement prototype only. Simulated dots may be used to test the Sun view later, but real accounts, networking, microphones, and audio are not part of the first milestone.
-
-A single index.html was suggested as a possible simple starting structure, but this has not been confirmed as a permanent architecture decision.
+- Video calling.
+- The Sun/public room in the active product.
+- A final signaling provider or backend.
+- A final participant capacity.
+- Account/authentication design.
+- A final rule for connected audio outside the 16-unit range.
