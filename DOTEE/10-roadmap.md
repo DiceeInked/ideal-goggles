@@ -20,13 +20,16 @@ The movement foundation already exists and appears to be working in the user's c
 
 Deliverables:
 - Precise connection lifecycle and cancellation/disconnect behavior.
-- Confirmed connected-audio behavior inside and outside 16 units.
 - Deterministic rules for overlapping connections and per-listener mixes.
 - Expected initial participant capacity.
 - Comparison of signaling/room services and media topology.
 - STUN/TURN and relay strategy.
 - Cost, privacy, reliability, and iPhone Safari evaluation.
 - Acceptance-test plan.
+
+Confirmed audio rules to carry into the architecture:
+- Unconnected participants are audible at 50% volume at distances ≤16 world units and inaudible beyond 16.
+- A mutual connection overrides that cutoff symmetrically: the connected pair hears each other at 100% regardless of distance.
 
 Do not start substantial network/audio implementation until material architecture decisions are approved.
 
@@ -55,20 +58,21 @@ Acceptance:
 
 ## Phase 4: Spatial audio rules
 
-**Goal:** Apply the agreed proximity model.
+**Goal:** Apply the agreed proximity and mutual-connection model.
 
 Acceptance:
 - Unconnected audio at 50% at distances ≤16 world units.
 - Unconnected audio inaudible at distances >16 units.
+- Mutually connected participants hear each other at 100% in both directions, regardless of distance.
 - Camera movement and zoom do not affect world-space audio distance.
 - Gain is applied independently for each listener and remote participant.
 - Edge cases and position-update latency are tested.
 
 ## Phase 5: Mutual connections and advanced mixing
 
-**Goal:** Add reciprocal connection state and its agreed audio behavior.
+**Goal:** Add reciprocal connection state and complete the remaining mix behavior.
 
-Only begin after the open rules in [07 - Audio Behavior](07-audio-behavior.md) and [08 - Connections](08-connections.md) are resolved.
+Only begin advanced mixing/UI work after the remaining open rules in [07 - Audio Behavior](07-audio-behavior.md) and [08 - Connections](08-connections.md) are resolved.
 
 Acceptance:
 - Mutual connection lifecycle behaves consistently.
