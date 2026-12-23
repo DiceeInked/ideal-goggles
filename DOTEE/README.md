@@ -1,8 +1,8 @@
 # DOTEE
 
-A spatial audio-chat concept built around a shared, navigable field of dots and a central public space called the Sun.
+A spatial voice-chat environment built around a navigable two-dimensional field of participant dots.
 
-**Status:** Specification and visual-design stage. The immediate implementation target is a visual/movement prototype. Multiplayer networking and audio are deliberately deferred.
+**Current direction:** audio-first. The existing dot-grid movement and local identity prototype is the visual foundation. The next major product work is real-time voice communication, participant synchronization, and spatial audio behavior.
 
 ## Documentation map
 
@@ -11,7 +11,7 @@ A spatial audio-chat concept built around a shared, navigable field of dots and 
 - [03 - World and dot grid](03-world-and-dot-grid.md)
 - [04 - Movement and selection](04-movement-and-selection.md)
 - [05 - Player identity](05-player-identity.md)
-- [06 - The Sun](06-the-sun.md)
+- [06 - The Sun (parked)](06-the-sun.md)
 - [07 - Audio behavior](07-audio-behavior.md)
 - [08 - Connections](08-connections.md)
 - [09 - Technical direction](09-technical-direction.md)
@@ -19,44 +19,44 @@ A spatial audio-chat concept built around a shared, navigable field of dots and 
 - [11 - Decisions and open questions](11-decisions-and-open-questions.md)
 - [12 - Discussion history](12-discussion-history.md)
 
-## Core idea
+## Current active experience
 
-DOTEE is not built around conventional video tiles or walking avatars. Its primary world is a clean white two-dimensional plane populated by a regular grid of light-gray dots. Each dot represents a possible position. A participant is represented by one dot, enlarged to twice the ordinary dot size and colored with a user-selected pastel color.
+- White background and evenly spaced light-gray dots.
+- Local participant position initially centered.
+- Local dot is four times the ordinary dot radius in the current implementation.
+- User-selected dot color and up to three initials.
+- Drag navigation with center-based preview selection.
+- Preview remains gray until release; release commits and recenters.
 
-The user navigates by dragging the plane. The dot nearest the center of the screen becomes preview-selected: it grows to the participant-dot size but remains gray. Only when the user releases does the selected position become the user's committed position and take on their personal color. The camera then smoothly centers that position.
+The Sun is removed from the active prototype for now. Its concept remains documented as deferred history and is not part of the current build.
 
-At the center of the world is a very large yellow circle called **the Sun**. Entering the Sun and releasing transitions into a zoomed-out public-room view. Participants inside the Sun remain visible as individually colored dots. Inside the Sun, everyone can hear the room by default; participants can also establish mutual connections by tapping each other's dots.
+## Audio-first behavior already specified
 
-## Immediate scope
+- Normal-world spatial voice communication is the immediate product priority.
+- An unconnected participant is audible at 50% volume at distances up to and including 16 world units.
+- An unconnected participant is inaudible beyond 16 world units.
+- Mutual connections are intended to provide a clearer/louder audio relationship.
+- Multiple simultaneous connections must be supported.
+- Video calling is not currently specified.
 
-The first build is **not** an audio app yet. It is a movement and visual prototype.
-
-The first prototype should focus on:
-1. White background and evenly spaced light-gray dot grid.
-2. One local participant dot, initially centered.
-3. Color and up-to-three-character identity customization.
-4. Dragging and center-based dot preview selection.
-5. Smooth shrinking/growing transitions between previewed dots.
-6. Release-to-commit behavior and smooth camera recentering.
-7. The Sun's visual presence and entry/exit transition after basic movement feels correct.
-
-Do not add microphone capture, WebRTC, audio mixing, real participant networking, or a full server in the first milestone.
+The exact connected-participant range behavior and complex overlapping-connection mix rules remain open. Do not invent them.
 
 ## Project constraints
 
-- Documentation repository: DiceeInked/ideal-goggles.
-- Documentation folder: DOTEE/.
-- Project name spelling: DOTEE, all caps.
-- Current development workflow preference: GitHub and Vercel. Do not assume additional backend platforms have been approved.
-- The first prototype should be mobile-friendly and testable on the user's iPhone.
-- Work in small, verifiable milestones. Be explicit about what has and has not been tested.
-- Keep the implementation understandable. Avoid large speculative rebuilds.
+- Current approved tools: GitHub and Vercel.
+- Keep iPhone Safari a first-class target.
+- WebRTC is the leading browser media candidate, not a selected end-to-end architecture.
+- The signaling/room service, relay strategy, and participant capacity must be evaluated before implementation.
+- Do not add a backend provider, database, or paid service without explicit approval.
+- Make complete, testable, documented changes rather than repeatedly exposing unfinished drafts.
+
+See [09 - Technical Direction](09-technical-direction.md), [10 - Development Roadmap](10-roadmap.md), and the implementation repository's root `AGENTS.md` for engineering requirements.
 
 ## Status vocabulary
 
-- **Specified:** directly described or confirmed by the user.
-- **Deferred:** part of the eventual concept but intentionally not part of the first prototype.
-- **Open:** not decided yet; do not silently invent a final answer.
-- **Historical:** an earlier idea or interpretation that has since been corrected or superseded.
-
-When notes differ, the current source of truth is [Decisions and Open Questions](11-decisions-and-open-questions.md).
+- **Confirmed:** directly stated or explicitly approved by the user.
+- **Active:** part of the current implementation priority.
+- **Parked:** intentionally excluded for now; retain its documentation but do not implement it.
+- **Deferred:** intended for later, after prerequisites are met.
+- **Open:** not decided; ask before making a consequential choice.
+- **Historical:** an earlier idea superseded by a later decision.
