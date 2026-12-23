@@ -35,11 +35,11 @@ The Sun is removed from the active prototype for now. Its concept remains docume
 - Normal-world spatial voice communication is the immediate product priority.
 - An unconnected participant is audible at 50% volume at distances up to and including 16 world units.
 - An unconnected participant is inaudible beyond 16 world units.
-- Mutual connections are intended to provide a clearer/louder audio relationship.
+- A mutual connection makes the connected pair audible to each other at 100% volume in both directions, regardless of distance.
 - Multiple simultaneous connections must be supported.
 - Video calling is not currently specified.
 
-The exact connected-participant range behavior and complex overlapping-connection mix rules remain open. Do not invent them.
+The rules for third-party listeners when connection pairs overlap, connection lifecycle, and normal-grid connection visuals remain open. Do not invent them.
 
 ## Project constraints
 
