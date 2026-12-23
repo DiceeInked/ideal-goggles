@@ -1,61 +1,68 @@
-# 07 - Audio Behavior (Deferred)
+# 07 - Audio Behavior
 
-> This file records the intended eventual audio behavior. None of this is required for the first movement/visual prototype.
+## Status and priority
 
-## Two audio contexts
+**Active specification area.** Spatial voice communication is the next major product priority. The current prototype does not yet implement microphone capture, real-time transmission, participant networking, or audio mixing.
 
-DOTEE has two distinct audio contexts:
+## Normal-world proximity audio
 
-1. **Normal grid world:** unconnected participants are audible only within a 16-unit radius. A tap-based mutual connection can raise connected audio to full volume.
-2. **Inside the Sun:** everyone can hear the public room at the same default volume. Mutual connections create a private clarity priority between connected participants while reducing/muffling their voices for everyone else.
+The user's confirmed rule is:
+- Each participant has a 16-world-unit hearing radius.
+- An unconnected participant is audible at 50% volume when their distance is 16 units or less.
+- At distances greater than 16 units, an unconnected participant is completely inaudible.
+- The threshold is inclusive: exactly 16 units is audible.
 
-Do not collapse these into one rule. The Sun is a special shared room with its own default audio behavior.
+Do not replace this with gradual distance fading. The later explicit clarification superseded the earlier broad fading interpretation.
 
-## Normal world: proximity audio
+Distance must be calculated from synchronized world-space participant positions, not screen coordinates or CSS pixels. Camera movement and zoom must not change the actual audio distance.
 
-The user's clarification establishes the following rule:
+## Mutual connections
 
-- Each participant has a 16-unit hearing radius.
-- An unconnected participant can be heard only when they are 16 units away or less.
-- Within that radius, the unconnected voice is at 50% volume.
-- Beyond 16 units, that participant is inaudible (zero volume).
-- Tapping the other participant's dot establishes a mutual connection.
-- A connected participant's voice is heard at 100% volume.
+A mutual connection is intended to make the connected participants' audio clearer/louder. The user has specified reciprocal connection behavior and support for multiple simultaneous connections in earlier project decisions.
 
-The 16-unit threshold is inclusive: exactly 16 units is within hearing range.
+The following details are still open and must not be silently invented:
+- Whether a connected participant remains audible at 100% beyond the 16-unit range.
+- Whether connection overrides proximity in both directions.
+- Whether pending requests expire or can be cancelled.
+- How an established connection is disconnected.
+- How a listener's mix behaves when several connection pairs overlap.
+- Whether connecting A-B changes how A and B are mixed for a third listener C who is connected to one of them.
+- Whether audio gain is applied independently per listener and remote speaker (the implementation should support this architecture even while policy is being finalized).
 
-The earlier broad concept included volume fading with distance. The later explicit clarification says the unconnected voice is at 50% within the 16-unit circle and completely inaudible outside it. Treat the later, explicit rule as the current specification unless the user revises it.
+## Audio quality and lifecycle requirements
 
-The exact behavior of connected participants at distances beyond 16 units has not been fully specified in the latest clarification. The initial concept suggests a connection may make the participant audible at full volume, but this should be confirmed before implementation.
+Implementation must account for:
+- Explicit, user-initiated microphone permission.
+- Clear microphone active/muted state.
+- Permission denial and missing-device handling.
+- User-gesture requirements for audio playback on iOS Safari.
+- AudioContext suspension/resume behavior.
+- Device changes and track termination.
+- Joining, leaving, reconnecting, and stale participant cleanup.
+- Network loss, delayed signaling, and ICE failure.
+- No duplicate tracks, feedback loops, or microphone capture continuing after the user leaves.
+- Per-listener gain and any future filtering, without applying one user's mix policy globally.
 
-## Inside the Sun: public-room audio
+Do not request microphone permission on page load.
 
-Inside the Sun:
-- Everyone can hear everyone else.
-- Everyone starts at the same default room volume.
-- The public-room baseline does not depend on the normal world's 16-unit proximity radius.
+## Candidate browser technology
 
-## Inside the Sun: connected-participant mix
+WebRTC is the leading candidate for real-time browser audio. It does not by itself provide room discovery, signaling, authentication, participant presence, or a scalable media topology. Those pieces must be designed separately.
 
-When two participants establish a mutual connection:
-- The two connected participants hear each other at 100% volume.
-- For everyone else in the room, each connected participant's voice is lowered to 50%.
-- For everyone else in the room, each connected participant's voice also receives a slight muffling effect.
-- The muffling is intentionally subtle: it should make those voices less prominent/harder to understand, but still possible to make out.
-- This treatment applies to both connected participants' voices. It is not one-way and is not merely a local adjustment on the person who initiated the connection.
+No signaling provider, SFU, TURN provider, backend, or paid service has been approved. Evaluate the complete architecture before implementing production-style audio.
 
-The effect is about how the room mix is heard by other listeners. The connected speakers' voices are de-emphasized for other listeners while the connected pair hears each other clearly.
+## Audio acceptance tests
 
-## Multiple connections
+Before calling audio complete, test at minimum:
+- Two participants can join and hear each other in both directions.
+- Microphone permission granted, denied, and unavailable.
+- Mute/unmute and leaving fully stop local capture as intended.
+- Unconnected audio is 50% at 16 units and inaudible beyond 16.
+- World-space movement changes audibility without camera zoom changing it.
+- Connection state is mutual and consistent for both participants.
+- Multiple simultaneous connections do not break other audio streams.
+- Network interruption, reconnect, and participant departure clean up correctly.
+- iPhone Safari foreground/background and screen-lock behavior is understood and tested.
+- No unexpected autoplay, feedback, duplicate playback, or leaked media resources.
 
-A participant can have multiple simultaneous mutual connections.
-
-Do not impose a one-connection-only rule. A participant may connect with multiple people, and multiple connection lines may be visible at once.
-
-The exact audio mixing behavior for a listener who belongs to multiple overlapping connection pairs has not yet been detailed. Preserve the stated principles and ask before making complicated priority/mixing assumptions.
-
-## Technical audio implementation
-
-The likely browser technology for real-time audio is WebRTC, but the actual architecture has not been selected or tested. WebRTC is a future implementation consideration, not a commitment to a particular signaling provider or server architecture.
-
-The first visual milestone must not request microphone permissions or attempt audio transmission.
+Record which tests were automated, mocked, desktop-browser, deployed, and real-device. Do not treat one category as proof of another.
