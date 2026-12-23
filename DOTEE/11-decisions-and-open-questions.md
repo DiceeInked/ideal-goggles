@@ -20,6 +20,8 @@ This is the current decision register. Latest explicit user direction supersedes
 | Normal-world unconnected audio | 50% volume at distance ≤16 world units |
 | Beyond unconnected range | Inaudible at distance >16 world units |
 | Threshold | Exactly 16 units is within range |
+| Mutual connection audio | 100% volume in both directions, regardless of distance |
+| Connection range override | A mutual connection overrides the 16-unit cutoff for that connected pair only |
 | Multiple connections | Must be supported |
 | Sun | Parked; removed from active prototype for now |
 | Video calling | Not currently specified |
@@ -29,29 +31,36 @@ This is the current decision register. Latest explicit user direction supersedes
 ## Superseded or parked ideas
 
 ### Sun/public room
+
 The Sun was previously a central yellow landmark and public room with a zoom transition and shared-room audio. The user has now asked to remove it for the time being and focus on audio communication. It is parked, not permanently deleted from project history.
 
 ### Immediate development priority
+
 Older roadmap versions prioritized completing all movement and Sun visuals before audio. The current priority is audio-first, while preserving the already working movement foundation.
 
 ### Preview dot color
+
 The preview dot stays gray while enlarged during dragging. It adopts the user's color only after release/commit.
 
 ### Normal-world proximity threshold
-The current rule is a strict 16-unit cutoff: 50% volume at or inside 16 units, zero beyond. Do not use gradual distance fading unless the user changes the rule.
+
+For unconnected participants, the current rule is a strict 16-unit cutoff: 50% volume at or inside 16 units, zero beyond. Do not use gradual distance fading unless the user changes the rule.
+
+### Mutual connection range
+
+An earlier open question asked whether mutual connections should override the 16-unit range. The user confirmed that they should: connected participants hear each other at 100% in both directions even when farther than 16 units apart. This is a pair-specific override; it does not change the rules for unconnected participants.
 
 ## Open questions: audio and connections
 
-1. Does a mutual connection keep a participant audible at 100% when they are more than 16 units away?
-2. Does the connection override the proximity cutoff symmetrically in both directions?
-3. Can a pending one-sided request be cancelled? How?
-4. How does either participant disconnect an established mutual connection?
-5. Do pending requests or mutual connections expire?
-6. What happens to connections when a participant leaves or reconnects?
-7. How should audio be mixed for a listener who has multiple simultaneous connections?
-8. If A-B are connected, how does listener C hear A and B when C is connected to A, B, both, or neither?
-9. Should connection lines be displayed in the normal grid world, and if so, how?
-10. What is the expected initial maximum number of participants in one room?
+1. Can a pending one-sided request be cancelled? How?
+2. How does either participant disconnect an established mutual connection?
+3. Do pending requests or mutual connections expire?
+4. What happens to connections when a participant leaves or reconnects?
+5. How should audio be mixed for a listener who has multiple simultaneous connections?
+6. If A-B are connected, how does listener C hear A and B when C is connected to A, B, both, or neither?
+7. Should third-party listeners hear connected speakers at reduced volume or with muffling in the normal grid? The earlier rule was part of the parked Sun/public-room concept and is not automatically active.
+8. Should connection lines be displayed in the normal grid world, and if so, how?
+9. What is the expected initial maximum number of participants in one room?
 
 ## Open questions: architecture
 
