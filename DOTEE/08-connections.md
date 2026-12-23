@@ -1,69 +1,45 @@
 # 08 - Connections and Social Interaction
 
-## Connection model
+## Current scope
 
-A connection inside the Sun is a mutual relationship between two participants. It is established by reciprocal taps, not by a one-sided invitation acceptance dialog.
+Mutual connections are part of the spatial-audio concept and should be designed for the normal grid world. The Sun-specific visual presentation is parked; do not make it a prerequisite for connection/audio work.
 
-The user can initiate a connection by tapping another participant's dot. The other participant can then tap the initiator's dot. When both have tapped each other, the connection is active.
+A connection is reciprocal: one participant initiates, and the other participant responds by initiating back. Multiple simultaneous mutual connections are allowed.
 
-Multiple connections are allowed simultaneously.
+## Confirmed concept
 
-## Visual states
+- Participant A initiates a connection to participant B.
+- A one-sided request is pending until B reciprocates.
+- When both have initiated toward each other, the connection is mutual.
+- A participant may have more than one mutual connection at once.
+- A mutual connection changes the audio experience; see [Audio Behavior](07-audio-behavior.md).
 
-### No connection
-There is no line between the two participants.
+## Visual representation
 
-### One-sided request
-When participant A taps participant B:
-- A thin gray line appears between their dots.
-- The line represents a pending, one-sided connection.
-- B is able to tap A back.
+The earlier visual concept used:
+- No line when there is no connection.
+- A thin gray line for a one-sided request.
+- A gradient line between the participants' pastel colors for a mutual connection.
 
-The gray line is not yet a mutual connection.
+This visual treatment was originally specified in the Sun/public-room context. Whether and how to display these lines in the normal grid is not yet confirmed. Do not add connection lines or new connection UI without resolving the intended interaction in the current interface.
 
-### Mutual connection
-When B taps A back:
-- The connection becomes mutual.
-- The line changes from gray to a gradient.
-- The gradient fades from A's pastel dot color to B's pastel dot color.
-- The line visually identifies the pair as connected.
+## Open interaction rules
 
-The gradient endpoints should correspond to the two participants' individual colors. Exact gradient direction/orientation can be determined during implementation.
+Ask before implementing behavior for:
+- Tapping one's own dot.
+- Tapping a dot with an existing pending or mutual connection.
+- Cancelling a pending request.
+- Disconnecting an established mutual connection.
+- Request expiration and offline participants.
+- Whether a connection persists after leaving/rejoining.
+- How a participant is notified of an incoming request without adding unwanted UI.
 
-## Multiple connections
+## Audio consequences still requiring confirmation
 
-A participant can connect with multiple people. The interface must support more than one active connection at a time.
+The audio policy must define how connection status affects:
+- Audibility outside the normal 16-unit range.
+- Both directions of the connected pair.
+- A listener connected to one or both speakers in overlapping connection pairs.
+- Third-party listeners who are connected to only one member of another connected pair.
 
-Examples:
-- A connects to B.
-- A also connects to C.
-- B and C may also connect to each other.
-- Each mutual relationship is represented by its own gradient line.
-
-Do not restrict the system to a single selected contact or a single active line.
-
-## Audio consequences
-
-A mutual connection changes the audio experience:
-- The connected pair hear each other at 100%.
-- For everyone else, both connected participants' voices are reduced to 50% and slightly muffled.
-- This is reciprocal and applies to both voices.
-- The muffling is subtle enough that other room members can still partly understand the conversation.
-
-The audio behavior is described in more detail in [Audio Behavior](07-audio-behavior.md).
-
-## No extra interaction UI specified
-
-The intended interaction is direct tapping on participant dots. No accept/reject modal, call button, contact list, or separate connection menu has been specified.
-
-The gray line itself communicates that a tap has been made and the reciprocal tap is still needed. The gradient line communicates that the connection is mutual.
-
-## Open interaction questions
-
-- Does tapping your own dot or tapping an already connected dot have any special behavior?
-- Can either participant cancel a pending one-sided request?
-- Can either participant disconnect an established mutual connection, and if so, how?
-- Does a connection persist if one participant leaves and re-enters the Sun?
-- What happens if one participant leaves while a one-sided request or mutual connection exists?
-
-Do not invent these behaviors before they are discussed.
+Do not implement a simplistic global gain for a connected speaker. Mixing policy is per listener and per remote speaker.
