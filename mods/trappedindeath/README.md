@@ -1,18 +1,13 @@
 # Trapped in Death
 
-This folder holds the concept notes for a trap-heavy or death-driven design idea. It is currently a lightweight concept space rather than a polished mod pack.
+This folder contains the design documentation for a Minecraft death-and-ghost mod concept.
 
-## Purpose
+## Current design
 
-The project appears to be exploring a mechanics-first concept around death, traps, or consequence-heavy play. The exact direction is still open, so this README keeps the concept document in one place and leaves room for later expansion.
+- [Design document](design-document.md) — the current source of truth for death, player skulls and stored items, ghost territory, XP progression, the shared punch cooldown, Cursed effects, mob sacrifices, redstone rewards, the Abyssal Bar, Purgatory, and reincarnation.
+- [Initial concept](Initialconcept.md) — the original early draft, retained for historical context. Some mechanics in it have since been replaced.
 
-## Current structure
+## Status
 
-- `Initialconcept.md` — original idea notes
-
-## Next steps
-
-- Distill the primary gameplay rule or fantasy.
-- Decide if the mechanic is driven by traps, punishment, environmental danger, or a specific story setup.
-- Expand into a build or prototype once the core loop is clear.
+This is currently a design concept, not an implemented or tested mod. Confirmed mechanics and unresolved questions are separated in the design document so future revisions do not accidentally turn assumptions into rules.
 
