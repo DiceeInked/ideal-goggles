@@ -16,21 +16,21 @@ When a player dies:
 
 - A copy of that player's head appears as a skull item at the exact position where they died.
 - The player becomes a ghost and initially spawns at the position of their skull.
-- A randomly selected portion of the player's inventory drops onto the ground.
-- The remaining items are stored inside the player's skull.
-- A randomly selected portion of the player's XP is dropped, while the remaining XP is stored in the skull.
+- 50% of the player's inventory drops onto the ground, and the other 50% is stored inside the player's skull.
+- 50% of the player's XP is dropped, and the other 50% is stored in the skull.
+- The exact method used to divide item stacks and calculate the XP split still needs to be specified.
 
 The skull functions as a container:
 
 - A player can right-click it to open its inventory, like a chest.
 - Once the skull has been emptied, it no longer functions as a container.
-- If the skull is broken while it still contains items, its contents spill onto the ground. The broken/emptied skull no longer functions as a container.
+- If the skull is broken while it still contains stored items or XP, **all remaining contents spill onto the ground**. The broken/emptied skull no longer functions as a container.
 
-The exact random-selection rules for dropped items and XP have not yet been specified.
+The split is 50/50 for both inventory and XP. The exact method for dividing individual item stacks and calculating the XP split remains undecided.
 
 ## 2. Ghost basics and territory
 
-A ghost is normally invisible to living players. Ghosts can see other ghosts; the current design also allows angels to be seen, but the angel progression itself has been removed from the current plan.
+A ghost is normally invisible to living players. Ghosts can see other ghosts.
 
 A newly created ghost:
 
@@ -49,7 +49,8 @@ Ghosts can later unlock flight, phasing, and additional chunks through XP progre
 - The new chunk must be adjacent to any chunk that ghost already owns. It does not have to be adjacent to the original skull chunk.
 - The ghost chooses which eligible adjacent chunk to claim.
 - No two ghosts can own the same chunk.
-- If a ghost stops being a ghost through reincarnation, its claimed chunks become available again.
+- If a ghost stops being a ghost through voluntary reincarnation or is permanently turned into a living player through Purgatory, its claimed chunks become available again.
+- Claimed chunks remain owned while the ghost is offline. They are released only when the ghost reincarnates or is sent to Purgatory.
 
 ## 3. XP progression
 
@@ -88,7 +89,7 @@ A successful curse on a player grants the ghost **one XP point**. This is one XP
 When a ghost punches a player, the target receives the **Cursed** effect.
 
 - Each successful application adds one Cursed level: Cursed I, Cursed II, Cursed III, and so on.
-- Each application refreshes the effect duration to 5 minutes.
+- Every successful application refreshes the shared timer for **all** Cursed levels to 5 minutes. All levels expire together if no further hit refreshes the timer.
 - Each Cursed level removes one heart from the target's displayed health capacity. The heart is absent from the heart display, rather than appearing as a dark or empty heart.
 - The effect can be applied by multiple ghosts to the same player.
 - When the Cursed effect expires, it disappears and the affected player's removed hearts are restored.
@@ -133,7 +134,7 @@ Examples:
 | Enderman | 40 HP | 20 |
 | Ender Dragon | 200 HP | 100 |
 
-These examples assume the listed maximum-health values. The conversion's handling of a mob whose maximum health is not divisible by 2 has not yet been specified.
+These examples assume the listed maximum-health values. If the mob's maximum health is odd, round the reward up to the next whole dust: for example, 5 HP grants 3 redstone dust. The reward is the ceiling of maximum health divided by 2.
 
 ## 7. Ghost inventory and redstone dust
 
@@ -150,7 +151,7 @@ Redstone dust is also the currency used to buy upgrades and other available purc
 
 ## 8. The Abyssal Bar
 
-The Abyssal Bar is a special location that ghosts can visit to purchase upgrades and improve certain abilities. Sunny is the NPC who handles these purchases, which use redstone dust.
+The Abyssal Bar is a special location that ghosts can visit to purchase upgrades and improve certain abilities. Sunny is the NPC who handles these purchases, which use redstone dust. Sunny sells additional claimed chunks and cosmetic upgrades. Most cosmetic upgrades are feminine-themed, as an inside joke among the mod's creators and friends.
 
 ### Entrance ritual
 
@@ -172,19 +173,29 @@ When a ghost leaves the Abyssal Bar, it returns to the location of its own skull
 
 ## 9. Purgatory
 
-If a **living player** dies in a chunk already owned by a ghost, that player cannot become a ghost there.
+If a **living player** dies in a chunk already owned by a ghost, that player cannot become a ghost there. Instead, the player is sent to a random island in the End. This event is called **Being Sent to Purgatory**.
 
-Instead, the player is sent to a random island in the End. This event is called **Being Sent to Purgatory**.
+A living player sent to Purgatory remains a normal player and can return to the Overworld through the normal End exit.
 
-A player sent to Purgatory remains a normal player; they do not become a ghost.
+### A ghost sent to Purgatory
 
-This rule concerns a living player's death in another ghost's claimed chunk. It is not a rule about a ghost dying.
+Ghosts cannot die through ordinary Minecraft combat or normal player-death mechanics. They can only be killed through special events that may be added to the mod later.
+
+If a ghost dies during one of those special events:
+
+- The Purgatory event sends the ghost to a random island in the End.
+- The ghost permanently becomes a normal living player, including after returning to the Overworld.
+- All XP earned while being a ghost and all items currently carried as a ghost are lost.
+- The ghost's claimed chunks are immediately released.
+- The player must find their original skull to recover the items and XP stored there from their original death.
+
+This event-based ghost death is separate from voluntary reincarnation.
 
 ## 10. Reincarnation
 
 Reincarnation is the current planned alternative to remaining a ghost. The earlier angel path is no longer part of the current design.
 
-When a ghost reincarnates:
+When a ghost voluntarily reincarnates after reaching **Minecraft XP level 256**:
 
 - All XP the player accumulated as a ghost is removed.
 - All items currently carried by the ghost are removed.
@@ -212,15 +223,15 @@ The current design uses the single shared punch action, Cursed effects, mob sacr
 
 These details have not yet been decided:
 
-1. **Dropped inventory and XP:** How is the random portion selected? Is each item stack treated separately, and how is the XP amount calculated?
-2. **XP stored in the skull:** Is the stored amount displayed or recoverable through a specific interaction, and what happens if the skull is emptied or destroyed before the player returns?
-3. **Cursed effect stacking:** Does each Cursed level remove exactly one additional maximum-health heart, with the whole stack expiring together five minutes after the most recent application? The current description suggests this, but the exact timer behavior for individual levels has not been separately specified.
-4. **Redstone rounding:** How should the reward work if a mob has an odd maximum-health value?
-5. **Chunk ownership persistence:** What happens to a ghost's territory if the player leaves the server for a long time, or the skull is destroyed?
-6. **Purgatory details:** How does a player leave the random End island, and what happens to their dropped items and XP when they are sent there?
-7. **Abyssal Bar upgrades:** Which upgrades does Sunny sell, and what are their redstone prices and effects?
-8. **Reincarnation requirements:** Is reincarnation available at any time, or does it require a particular XP level, item, or purchase?
-9. **Ghost death:** What happens if a ghost itself is killed? The earlier Purgatory rule was corrected to apply to a living player's death, so ghost death needs its own rule if it is possible.
+1. **Dropped inventory and XP:** The split is 50/50, but how are individual item stacks divided, and how is the XP amount calculated?
+2. **XP stored in the skull:** Is the stored amount displayed or recoverable through a specific interaction?
+3. **Cursed effect stacking:** The levels share one timer; every new hit refreshes all levels together to five minutes. Other details of the stacking implementation may still need specification.
+4. **Redstone rounding:** Decided: round up (5 HP = 3 dust).
+5. **Chunk ownership persistence:** Offline ghosts retain their chunks until reincarnation or event-based Purgatory. What happens if the skull is destroyed?
+6. **Purgatory details:** A player can leave through the normal End exit. The consequences for a living player's dropped items and XP still need specification.
+7. **Abyssal Bar upgrades:** Sunny sells additional chunks and cosmetic upgrades (mostly feminine-themed). Their redstone prices and exact cosmetic options still need specification.
+8. **Reincarnation requirements:** Voluntary reincarnation unlocks at Minecraft XP level 256. The exact interaction used to activate it still needs specification.
+9. **Ghost death:** Ghosts cannot die through ordinary mechanics. Only future special events can kill them; such a death sends them to Purgatory, permanently turns them into a living player, removes their ghost XP and carried items, and immediately releases their claimed chunks.
 
 ## Design status
 
